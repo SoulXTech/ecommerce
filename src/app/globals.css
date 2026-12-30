@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #3B2A33;
+  --color-ink-hover: #6B3F5C;
+  --color-milk: #F7F3F8;
+  --color-pistachio: #C9D6A3;
+  --color-apricot: #F2B28C;
+  --color-lilac: #C8B6DE;
+  --color-sky: #B8D4E3;
+  --color-rose: #E9A9AE;
+  --color-butter: #F3D98B;
+  --color-cocoa-drip: #6E4A40;
+  --color-bean: #7A5244;
+
+  --font-display: var(--font-gloock), "Gloock", Georgia, serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+  --font-body: var(--font-karla), "Karla", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F7F3F8;
+    color: #3B2A33;
+    font-family: var(--font-karla), "Karla", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F7F3F8;
+    color: #3B2A33;
+    font-weight: 400;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, strong, b {
+    font-weight: 400;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-gloock), "Gloock", Georgia, serif;
+    line-height: 1.05;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #3B2A33;
+    outline-offset: 3px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: #F3D98B;
+  }
+
+  input, select, textarea {
+    font-family: var(--font-karla), "Karla", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+  }
+}
+
+.font-display {
+  font-family: var(--font-gloock), "Gloock", Georgia, serif;
+  font-weight: 400;
+}
+
+.font-hand {
+  font-family: var(--font-caveat), "Caveat", cursive;
+  font-weight: 400;
+}
+
+.font-body {
+  font-family: var(--font-karla), "Karla", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+/* Signature corner-morphing button from the design screens */
+.btn-morph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 40px 12px 40px 12px;
+  font-family: var(--font-karla), "Karla", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.9375rem 1.625rem;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.btn-morph:hover {
+  transform: rotate(-2deg);
+  border-radius: 12px 40px 12px 40px;
+}
+
+.btn-morph:active {
+  transform: rotate(-1deg) scale(0.97);
+}
+
+.btn-morph:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Card hover lift + gentle tilt */
+.card-tilt {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-tilt:hover {
+  transform: translateY(-10px) rotate(1.2deg);
+}
+
+/* Ambient marquee & float keyframes (transform + opacity only) */
+@keyframes ed-marquee {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ed-marquee {
+  display: flex;
+  width: max-content;
+  animation: ed-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-ed-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ed-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(2.5deg);
+  }
+}
+
+.animate-ed-float {
+  animation: ed-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes ed-wave-drift {
+  0%, 100% {
+    transform: translate3d(0%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+.animate-ed-wave {
+  animation: ed-wave-drift 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes ed-steam {
+  0% {
+    transform: translate3d(0, 12px, 0) scaleY(0.92);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(0, -28px, 0) scaleY(1.08);
+    opacity: 0;
+  }
+}
+
+.animate-ed-steam {
+  animation: ed-steam 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ed-basket-bounce {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.16) rotate(-5deg);
+  }
+  55% {
+    transform: scale(0.96) rotate(4deg);
+  }
+  80% {
+    transform: scale(1.05) rotate(-1deg);
+  }
+}
+
+.animate-ed-bounce {
+  animation: ed-basket-bounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reduced motion respects user OS preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ed-marquee,
+  .animate-ed-float,
+  .animate-ed-wave,
+  .animate-ed-steam,
+  .animate-ed-bounce {
+    animation: none !important;
+  }
+
+  .btn-morph,
+  .btn-morph:hover,
+  .btn-morph:active,
+  .card-tilt,
+  .card-tilt:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}
